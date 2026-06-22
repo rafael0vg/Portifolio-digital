@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --cor-fundo: #0f0d0e;
+    --cor-card: #191416;
+    --cor-bordo-claro: #8a1331;
+    --cor-bordo-escuro: #5c061e;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #cccccc;
+    --cor-destaque: #dfb15b;
+    --transicao-suave: all 0.3s ease;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Cabeçalho e Menu --- */
+.cabecalho-principal {
+    background-color: var(--cor-card);
+    border-bottom: 3px solid var(--cor-bordo-escuro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--cor-destaque);
+    letter-spacing: 2px;
+}
+
+.menu-navegacao ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.link-menu {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    transition: var(--transicao-suave);
+    position: relative;
+}
+
+.link-menu:hover, .link-menu.ativo {
+    color: var(--cor-bordo-claro);
+}
+
+/* Efeito de linha subindo no hover */
+.link-menu::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--cor-destaque);
+    transition: var(--transicao-suave);
+}
+
+.link-menu:hover::after, .link-menu.ativo::after {
+    width: 100%;
+}
+
+/* --- Conteúdo Base --- */
+.conteudo-principal {
+    flex: 1;
+    padding: 3rem 10%;
+}
+
+/* --- Animações --- */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animar-entrada {
+    animation: aparecer 0.8s ease forwards;
+}
+
+/* --- Página Index --- */
+.banner-apresentacao {
+    text-align: center;
+    margin-top: 10vh;
+}
+
+.titulo-principal {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.texto-destaque {
+    color: var(--cor-bordo-claro);
+    text-shadow: 0 0 10px rgba(138, 19, 49, 0.6);
+}
+
+.subtitulo {
+    font-size: 1.5rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 2rem;
+}
+
+.botao-primario {
+    background-color: var(--cor-bordo-escuro);
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-destaque);
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: var(--transicao-suave);
+}
+
+.botao-primario:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    box-shadow: 0 0 15px var(--cor-destaque);
+}
+
+.mensagem-oculta {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--cor-destaque);
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.mensagem-visivel {
+    opacity: 1;
+}
+
+/* --- Página Sobre --- */
+.titulo-secao {
+    font-size: 2.5rem;
+    border-left: 5px solid var(--cor-bordo-claro);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+    color: var(--cor-texto);
+}
+
+.grade-sobre {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.foto-perfil {
+    border-radius: 15px;
+    border: 4px solid var(--cor-bordo-escuro);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.7);
+    max-width: 20%;
+}
+
+.texto-biografia p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* --- Página Projetos --- */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.cartao-projeto {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-bordo-escuro);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: var(--transicao-suave);
+}
+
+.cartao-projeto:hover {
+    transform: scale(1.03);
+    border-color: var(--cor-destaque);
+    box-shadow: 0 10px 20px rgba(138, 19, 49, 0.3);
+}
+
+.imagem-projeto {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: grayscale(30%);
+    transition: var(--transicao-suave);
+}
+
+.cartao-projeto:hover .imagem-projeto {
+    filter: grayscale(0%);
+}
+
+.conteudo-projeto {
+    padding: 1.5rem;
+}
+
+.conteudo-projeto h3 {
+    color: var(--cor-destaque);
+    margin-bottom: 0.5rem;
+}
+
+.conteudo-projeto p {
+    color: var(--cor-texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- Rodapé --- */
+.rodape-principal {
+    background-color: var(--cor-card);
+    border-top: 1px solid #222;
+    padding: 1.5rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}
+
+.link-social {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: bold;
+    transition: var(--transicao-suave);
+}
+
+.link-social:hover {
+    color: var(--cor-texto);
+    text-decoration: underline;
+}
+
+.link-projeto-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
